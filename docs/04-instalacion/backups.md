@@ -85,6 +85,18 @@ Se propone conservar las copias diarias de los últimos siete días. Las copias 
 
 La rotación deberá ejecutarse de forma automática y no deberá eliminar las copias que todavía sean necesarias.
 
+### Comprobación de las copias de seguridad
+
+Antes de considerar válida una copia de seguridad, se comprobará que el archivo se ha generado correctamente, que no está vacío y que tiene permisos adecuados. También se revisarán los registros de ejecución para detectar errores.
+
+De forma periódica, se realizará una prueba de restauración en un entorno de prueba para comprobar que la copia permite recuperar los datos.
+
+### Almacenamiento y rotación
+
+Las copias de seguridad se conservarán durante los últimos siete días. Antes de eliminar las copias más antiguas, se comprobará que las copias recientes se han generado correctamente.
+
+Siempre que sea posible, se mantendrá una copia adicional en un dispositivo o servidor independiente del servidor principal. Así, un fallo del servidor principal no afectará simultáneamente a los datos originales y a todas sus copias.
+
 ## 8. Almacenamiento y seguridad
 
 Las copias se almacenarán en una ubicación diferenciada de los datos originales. Siempre que sea posible, se utilizará un destino independiente del servidor principal para reducir el riesgo de perder simultáneamente los datos originales y sus copias.
