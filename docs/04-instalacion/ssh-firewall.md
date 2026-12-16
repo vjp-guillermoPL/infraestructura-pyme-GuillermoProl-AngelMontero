@@ -8,6 +8,9 @@ La administración remota se realizará mediante SSH y únicamente con cuentas a
 
 La política de firewall debe limitar las conexiones entrantes a los servicios necesarios.
 
+- Permitir SSH solo desde la red de administración autorizada.
+- Permitir tráfico web por los puertos 80 y 443.
+
 ```bash
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
