@@ -30,6 +30,7 @@ flowchart TD
 ```
 
 ### Acceso a la monitorización y almacenamiento de copias
+
 El acceso a Netdata estará restringido a los administradores autorizados. No se expondrá el panel de monitorización públicamente sin las medidas de control de acceso correspondientes.
 
 Las copias de seguridad se almacenarán, siempre que sea posible, en un destino independiente del servidor principal para reducir el riesgo de perder simultáneamente los datos originales y sus copias.
@@ -41,7 +42,7 @@ La monitorización permitirá consultar el estado del sistema y las copias de se
 ## 4. Componentes de la infraestructura
 
 | Componente | Tecnología | Función |
-|---|---|---|
+| --- | --- | --- |
 | Sistema operativo | Ubuntu Server 22.04 | Servidor base de la infraestructura. |
 | Servidor web | Apache | Recibir y atender las peticiones web. |
 | Procesamiento web | PHP | Ejecutar el código de la aplicación. |
@@ -56,7 +57,7 @@ La monitorización permitirá consultar el estado del sistema y las copias de se
 Se utilizarán dos bases de datos independientes para separar la información de la página web y la del sistema de gestión interna.
 
 | Base de datos | Uso |
-|---|---|
+| --- | --- |
 | base_datos_web | Almacenar los datos necesarios para la página web. |
 | base_datos_gestion | Almacenar la información del sistema de gestión interna. |
 
@@ -80,9 +81,10 @@ Los servicios que no sean necesarios no deberán quedar expuestos a la red.
 Las siguientes versiones sirven como referencia inicial para documentar el diseño. Deberán verificarse antes de realizar la implantación real.
 
 | Componente | Versión de referencia | Función |
-|---|---|---|
+| --- | --- | --- |
 | Ubuntu Server | 22.04 | Sistema operativo del servidor. |
-| Apache | 2.4.60 | Servidor web. |
+| Apache | 2.4.59 | Servidor web. |
+| Certbot | 2.9 | SSL/TLS automático |
 | MySQL | 8.0 | Base de datos. |
 | PHP | Por determinar | Procesamiento de la aplicación web. |
 | Netdata | Por determinar | Monitorización del sistema. |
