@@ -83,7 +83,7 @@ Las siguientes versiones sirven como referencia inicial para documentar el dise�
 | Componente | Versión de referencia | Función |
 | --- | --- | --- |
 | Ubuntu Server | 22.04 | Sistema operativo del servidor. |
-| Apache | 2.4.59 | Servidor web. |
+| Apache | 2.4.60 | Servidor web. |
 | Certbot | 2.9 | SSL/TLS automático |
 | MySQL | 8.0 | Base de datos. |
 | PHP | Por determinar | Procesamiento de la aplicación web. |
