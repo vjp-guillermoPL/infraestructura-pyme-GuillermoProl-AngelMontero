@@ -16,22 +16,23 @@ La administración remota se realizará mediante SSH y el acceso a los servicios
 
 ```mermaid
 flowchart TD
-    U[Usuarios de la web]
-    A[Administradores]
-    F[Firewall UFW]
-    W[Servidor web Apache y PHP]
-    D[(MySQL/MariaDB)]
-    M[Monitorización Netdata]
-    B[Copias de seguridad]
+    Admin[Administrador autorizado]
+    Internet[Internet]
+    HA[Servidor web Apache y PHP]
+    DB[Servidor MySQL/MariaDB]
+    Monitor[Netdata]
+    Backup[Destino independiente de copias]
 
-    U -->|HTTP/HTTPS| F
-    A -->|SSH| F
-    F --> W
-    W --> D
-    W --> M
-    D --> B
-    W --> B
+    Internet --> HA
+    HA --> DB
+    Admin -->|Acceso restringido| Monitor
+    DB -->|Copias de seguridad| Backup
 ```
+
+### Acceso a la monitorización y almacenamiento de copias
+El acceso a Netdata estará restringido a los administradores autorizados. No se expondrá el panel de monitorización públicamente sin las medidas de control de acceso correspondientes.
+
+Las copias de seguridad se almacenarán, siempre que sea posible, en un destino independiente del servidor principal para reducir el riesgo de perder simultáneamente los datos originales y sus copias.
 
 El diagrama representa los principales componentes de la infraestructura y las conexiones previstas. El acceso de los usuarios se realizará a través del servidor web, mientras que los administradores dispondrán de acceso remoto controlado.
 
