@@ -32,3 +32,23 @@ Cada incidencia deberá registrar la fecha, el servicio afectado, los síntomas 
 ## Mantenimiento del balanceador
 
 La revisión de HAProxy se añadirá durante la sesión 4, incluyendo la comprobación de su servicio y de la disponibilidad de los servidores web configurados.
+
+## Mantenimiento de HAProxy
+
+### Comprobaciones periódicas
+
+- Comprobar que el servicio HAProxy está activo.
+- Revisar los registros del balanceador.
+- Verificar que los servidores Apache configurados están disponibles.
+- Comprobar que las peticiones llegan a los servidores web.
+- Revisar las alertas de monitorización relacionadas con el servicio.
+
+### Ante una incidencia
+
+1. Comprobar el estado del servicio HAProxy.
+2. Revisar sus registros.
+3. Verificar la conectividad con los servidores Apache.
+4. Identificar si el problema afecta al balanceador o a uno de los servidores web.
+5. Documentar la incidencia y la solución aplicada.
+
+Los cambios en la configuración deberán revisarse antes de aplicarse y se comprobará el funcionamiento de los servicios después de cada modificación.
