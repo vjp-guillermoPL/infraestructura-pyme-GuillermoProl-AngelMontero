@@ -15,18 +15,23 @@ La administración remota se realizará mediante SSH y el acceso a los servicios
 ## 3. Diagrama de red
 
 ```mermaid
+
 flowchart TD
-    Admin[Administrador autorizado]
     Internet[Internet]
-    HA[Servidor web Apache y PHP]
-    DB[Servidor MySQL/MariaDB]
+    HAProxy[HAProxy - Balanceador]
+    Apache1[Servidor Apache 1]
+    Apache2[Servidor Apache 2]
+    DB[MySQL/MariaDB]
     Monitor[Netdata]
     Backup[Destino independiente de copias]
 
-    Internet --> HA
-    HA --> DB
-    Admin -->|Acceso restringido| Monitor
-    DB -->|Copias de seguridad| Backup
+    Internet --> HAProxy
+    HAProxy --> Apache1
+    HAProxy --> Apache2
+    Apache1 --> DB
+    Apache2 --> DB
+    Monitor -. Acceso restringido .-> DB
+    DB --> Backup
 ```
 
 ### Acceso a la monitorización y almacenamiento de copias
@@ -44,6 +49,7 @@ La monitorización permitirá consultar el estado del sistema y las copias de se
 | Componente | Tecnología | Función |
 | --- | --- | --- |
 | Sistema operativo | Ubuntu Server 22.04 | Servidor base de la infraestructura. |
+| HAProxy | Balanceador de carga | Recibe las peticiones web y las distribuye entre los servidores Apache |
 | Servidor web | Apache | Recibir y atender las peticiones web. |
 | Procesamiento web | PHP | Ejecutar el código de la aplicación. |
 | Base de datos | MySQL/MariaDB | Almacenar la información de las aplicaciones. |
